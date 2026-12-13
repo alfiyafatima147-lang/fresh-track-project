@@ -1,0 +1,1078 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshTrack | A Little Garden Pantry</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --sage: #899b78;
+    --deep: #445c42;
+    --light-sage: #e5eadc;
+    --cream: #faf7ed;
+    --paper: #fffdf5;
+    --yellow: #f2df9d;
+    --peach: #e9b8a3;
+    --brown: #725c48;
+    --text: #465345;
+    --muted: #929786;
+    --border: #e8e3d3;
+    --red: #bd7164;
+    --shadow: 0 8px 28px rgba(78, 86, 59, .07);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+.app {
+    min-height: 100vh;
+    display: flex;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    height: 100vh;
+    background: #e9eddf;
+    border-right: 1px solid #dfe5d6;
+    padding: 30px 22px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--deep);
+}
+
+.brand span {
+    color: var(--sage);
+}
+
+.brand-caption {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.flower-divider {
+    text-align: center;
+    color: var(--sage);
+    margin: 27px 0;
+    letter-spacing: 8px;
+}
+
+.menu-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #9b9f8d;
+    margin: 0 10px 12px;
+}
+
+.nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    color: #64725c;
+    padding: 13px 14px;
+    border-radius: 12px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.nav a:hover {
+    background: #d7e0ce;
+    color: var(--deep);
+    transform: translateX(4px);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 19px 15px;
+    background: #dce5d3;
+    border-radius: 15px;
+    color: var(--deep);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sidebar-bottom .flower {
+    font-size: 24px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 35px 45px;
+    max-width: 1600px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 27px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--sage);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.topbar h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    color: var(--deep);
+    margin-top: 7px;
+}
+
+.date-label {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 11px 16px;
+    border-radius: 30px;
+    color: var(--brown);
+    font-size: 12px;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 250px;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(242,239,218,.98) 0%, rgba(242,239,218,.93) 47%, rgba(242,239,218,.1) 100%),
+        url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1400&q=85") center/cover;
+    padding: 38px;
+    box-shadow: var(--shadow);
+}
+
+.hero-content {
+    max-width: 470px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-small {
+    color: #87916d;
+    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    color: #425b40;
+    font-size: 39px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #6e795f;
+    line-height: 1.8;
+    font-size: 13px;
+    max-width: 390px;
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 30px;
+    bottom: 12px;
+    font-size: 75px;
+    opacity: .9;
+}
+
+/* SECTION TITLES */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 32px 0 17px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--deep);
+    font-size: 23px;
+}
+
+.section-heading span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.stat-card {
+    border: 1px solid var(--border);
+    background: var(--paper);
+    padding: 21px;
+    border-radius: 17px;
+    transition: .3s;
+    box-shadow: var(--shadow);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(78,86,59,.12);
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--deep);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.stat-total .stat-icon { background: #e3eadc; }
+.stat-soon .stat-icon { background: #f8e9c7; }
+.stat-expired .stat-icon { background: #f5dfd9; }
+.stat-fresh .stat-icon { background: #f1e7c7; }
+
+/* GENERAL PANELS */
+
+.panel {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 25px;
+    margin-top: 23px;
+    box-shadow: var(--shadow);
+}
+
+.panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--deep);
+}
+
+.panel-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* ALERTS */
+
+.alert-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #f8f1dd;
+    border: 1px solid #eee4c8;
+    border-radius: 13px;
+    padding: 15px;
+    margin-top: 12px;
+}
+
+.alert-item.expired-alert {
+    background: #f9eae5;
+    border-color: #efd8d0;
+}
+
+.alert-item strong {
+    font-size: 13px;
+    color: var(--deep);
+}
+
+.alert-item small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.status {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 7px 11px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-FRESH {
+    background: #e1eadb;
+    color: #526d4b;
+}
+
+.status-EXPIRING {
+    background: #f8e9c8;
+    color: #94702e;
+}
+
+.status-EXPIRED {
+    background: #f4deda;
+    color: #a45349;
+}
+
+/* FORM */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-top: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    background: #fffef9;
+    border: 1px solid var(--border);
+    padding: 13px;
+    border-radius: 10px;
+    color: var(--text);
+    outline: none;
+    font-size: 13px;
+}
+
+.form-group input:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px #899b781c;
+}
+
+.primary-btn {
+    border: none;
+    background: var(--deep);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 30px;
+    margin-top: 19px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.primary-btn:hover {
+    background: var(--sage);
+    transform: translateY(-2px);
+}
+
+/* INVENTORY */
+
+.inventory-tools {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.inventory-tools input,
+.inventory-tools select {
+    border: 1px solid var(--border);
+    background: #fffef9;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: var(--text);
+    outline: none;
+    font-size: 12px;
+}
+
+.inventory-tools input {
+    flex: 1;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 590px;
+}
+
+th {
+    text-align: left;
+    padding: 14px 12px;
+    background: #f1f1e6;
+    color: #77816d;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #eeeade;
+    font-size: 12px;
+}
+
+.food-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-weight: 600;
+    color: var(--deep);
+}
+
+.food-info img {
+    width: 47px;
+    height: 47px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #e9eddf;
+}
+
+.delete-btn {
+    border: none;
+    background: #f6e5df;
+    color: #a65e51;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.delete-btn:hover {
+    background: #efd0c5;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 27px;
+    font-size: 13px;
+}
+
+/* ABOUT AND FOOTER */
+
+.about-box {
+    background: #e8ecdf;
+    border-radius: 16px;
+    padding: 23px;
+    margin-top: 23px;
+}
+
+.about-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--deep);
+    margin-bottom: 10px;
+}
+
+.about-box p {
+    color: #68745e;
+    line-height: 1.9;
+    font-size: 12px;
+}
+
+.footer {
+    text-align: center;
+    color: #a1a18d;
+    font-size: 11px;
+    padding: 30px 10px 12px;
+    letter-spacing: .5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .main {
+        padding: 28px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 720px) {
+    .app {
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 18px;
+    }
+
+    .flower-divider,
+    .menu-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .nav {
+        display: flex;
+        overflow-x: auto;
+        margin-top: 15px;
+        gap: 5px;
+    }
+
+    .nav a {
+        white-space: nowrap;
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .main {
+        width: 100%;
+        margin-left: 0;
+        padding: 19px;
+    }
+
+    .hero {
+        padding: 25px;
+        min-height: 230px;
+        background-position: center;
+    }
+
+    .hero h2 {
+        font-size: 29px;
+    }
+
+    .hero-decoration {
+        font-size: 42px;
+        right: 12px;
+    }
+
+    .date-label {
+        display: none;
+    }
+}
+
+@media(max-width: 480px) {
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 26px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-tools {
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+    <div class="brand">Fresh<span>Track</span> 🌿</div>
+    <div class="brand-caption">A LITTLE GARDEN PANTRY</div>
+
+    <div class="flower-divider">✿ ❀ ✿</div>
+
+    <div class="menu-label">YOUR PANTRY</div>
+
+    <nav class="nav">
+        <a href="#dashboard">🏡 &nbsp; Dashboard</a>
+        <a href="#inventory">🥕 &nbsp; My Inventory</a>
+        <a href="#alerts">🔔 &nbsp; Expiry Alerts</a>
+        <a href="#add-food">🍎 &nbsp; Add Food</a>
+        <a href="#about">🌷 &nbsp; About FreshTrack</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="flower">🌼</div>
+        <strong>A little reminder</strong>
+        <br>
+        Love your food, use it wisely and let nothing go to waste.
+    </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar" id="dashboard">
+    <div>
+        <div class="eyebrow">YOUR LITTLE PANTRY</div>
+        <h1>Welcome back, gardener! 🌷</h1>
+    </div>
+    <div class="date-label">🍃 Fresh beginnings, every day</div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-small">A HEALTHIER HOME STARTS HERE</div>
+        <h2>Keep your pantry fresh & lovely.</h2>
+        <p>
+            A little care goes a long way. Keep track of your
+            groceries, check expiry dates and make every ingredient count.
+        </p>
+    </div>
+    <div class="hero-decoration">🍐🌿</div>
+</section>
+
+<div class="section-heading">
+    <h2>Your Pantry at a Glance</h2>
+    <span>✿ A little daily check-in</span>
+</div>
+
+<section class="stats">
+    <div class="stat-card stat-total">
+        <div class="stat-icon">🧺</div>
+        <h3 id="totalCount">0</h3>
+        <p>Items in Pantry</p>
+    </div>
+
+    <div class="stat-card stat-soon">
+        <div class="stat-icon">⏳</div>
+        <h3 id="soonCount">0</h3>
+        <p>Expiring Soon</p>
+    </div>
+
+    <div class="stat-card stat-expired">
+        <div class="stat-icon">🥀</div>
+        <h3 id="expiredCount">0</h3>
+        <p>Expired Items</p>
+    </div>
+
+    <div class="stat-card stat-fresh">
+        <div class="stat-icon">🌱</div>
+        <h3 id="freshCount">0</h3>
+        <p>Fresh & Happy</p>
+    </div>
+</section>
+
+<section class="panel" id="alerts">
+    <div class="panel-title">A Little Expiry Reminder 🌻</div>
+    <div class="panel-subtitle">Keep an eye on the ingredients that need your attention.</div>
+
+    <div id="alertList">
+        <div class="empty">Gathering your pantry reminders...</div>
+    </div>
+</section>
+
+<section class="panel" id="add-food">
+    <div class="panel-title">Add to Your Pantry 🍎</div>
+    <div class="panel-subtitle">Every ingredient deserves a little care.</div>
+
+    <form id="foodForm">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Food Name</label>
+                <input type="text" id="foodName" placeholder="e.g. Fresh apples" required>
+            </div>
+
+            <div class="form-group">
+                <label>Quantity</label>
+                <input type="number" id="quantity" min="1" placeholder="e.g. 5" required>
+            </div>
+
+            <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="date" id="expiryDate" required>
+            </div>
+        </div>
+
+        <button class="primary-btn" type="submit">+ Add to My Pantry</button>
+    </form>
+</section>
+
+<section class="panel" id="inventory">
+    <div class="panel-title">The Pantry Shelf 🧺</div>
+    <div class="panel-subtitle">All your stored ingredients, in one happy place.</div>
+
+    <div class="inventory-tools">
+        <input type="text" id="searchInput" placeholder="🔍 Find an ingredient...">
+
+        <select id="filterStatus">
+            <option value="ALL">All Ingredients</option>
+            <option value="FRESH">Fresh</option>
+            <option value="EXPIRING">Expiring Soon</option>
+            <option value="EXPIRED">Expired</option>
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>INGREDIENT</th>
+                    <th>QUANTITY</th>
+                    <th>EXPIRY DATE</th>
+                    <th>FRESHNESS</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody id="foodTable">
+                <tr><td colspan="5" class="empty">Loading your pantry...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="about-box" id="about">
+    <h2>A Little About FreshTrack 🌿</h2>
+    <p>
+        FreshTrack is a smart food expiry management system that
+        helps users organise their food inventory, monitor expiry dates
+        and reduce food wastage. By keeping track of stored ingredients,
+        users can make informed decisions and avoid unnecessary waste.
+        Because a little care for food means a little care for our planet.
+    </p>
+</section>
+
+<footer class="footer">
+    Made with love & a little sunshine ☀️
+    <br><br>
+    FRESHTRACK · GROW GOOD HABITS · WASTE LESS
+</footer>
+
+</main>
+</div>
+
+<script>
+const API = "/api/food";
+
+let foods = [];
+
+function getStatus(date) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const expiry = new Date(date + "T00:00:00");
+    const difference = Math.ceil(
+        (expiry - today) / (1000 * 60 * 60 * 24)
+    );
+
+    if (difference < 0) return "EXPIRED";
+    if (difference <= 3) return "EXPIRING";
+    return "FRESH";
+}
+
+function getDays(date) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const expiry = new Date(date + "T00:00:00");
+
+    return Math.ceil(
+        (expiry - today) / (1000 * 60 * 60 * 24)
+    );
+}
+
+function getFoodImage(name) {
+    const food = name.toLowerCase();
+
+    const images = {
+        milk: "photo-1563636619-e9143da7973b",
+        apple: "photo-1560806887-1e4cd0b6cbd6",
+        banana: "photo-1571771894821-ce9b6c11b08e",
+        orange: "photo-1547514701-42782101795e",
+        carrot: "photo-1445282768818-728615cc910a",
+        tomato: "photo-1546094096-0df4bcaaa337",
+        bread: "photo-1509440159596-0249088772ff",
+        egg: "photo-1506976785307-8732e854ad03",
+        potato: "photo-1518977676601-b53f82aba655",
+        mango: "photo-1553279768-865429fa0078"
+    };
+
+    let imageId = "photo-1542838132-92c53300491e";
+
+    for (const key in images) {
+        if (food.includes(key)) {
+            imageId = images[key];
+            break;
+        }
+    }
+
+    return "https://images.unsplash.com/" + imageId +
+        "?auto=format&fit=crop&w=120&h=120&q=80";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+async function loadFoods() {
+    try {
+        const response = await fetch(API + "/all");
+
+        if (!response.ok) {
+            throw new Error("Could not load food items");
+        }
+
+        foods = await response.json();
+
+        renderDashboard();
+        renderFoods();
+
+    } catch (error) {
+        document.getElementById("foodTable").innerHTML =
+            '<tr><td colspan="5" class="empty">Unable to load pantry. Check whether the server is running.</td></tr>';
+
+        console.error(error);
+    }
+}
+
+function renderDashboard() {
+    let soon = 0;
+    let expired = 0;
+    let fresh = 0;
+
+    foods.forEach(food => {
+        const status = getStatus(food.expiryDate);
+
+        if (status === "EXPIRED") expired++;
+        else if (status === "EXPIRING") soon++;
+        else fresh++;
+    });
+
+    document.getElementById("totalCount").textContent = foods.length;
+    document.getElementById("soonCount").textContent = soon;
+    document.getElementById("expiredCount").textContent = expired;
+    document.getElementById("freshCount").textContent = fresh;
+
+    const alertFoods = foods.filter(food =>
+        getStatus(food.expiryDate) !== "FRESH"
+    );
+
+    const alertList = document.getElementById("alertList");
+
+    if (alertFoods.length === 0) {
+        alertList.innerHTML =
+            '<div class="empty">🌼 All is well! No urgent expiry reminders.</div>';
+        return;
+    }
+
+    alertList.innerHTML = alertFoods.map(food => {
+        const status = getStatus(food.expiryDate);
+        const days = getDays(food.expiryDate);
+
+        let message = days < 0
+            ? "Expired " + Math.abs(days) + " day(s) ago"
+            : days === 0
+                ? "Expires today"
+                : "Expires in " + days + " day(s)";
+
+        return `
+            <div class="alert-item ${status === 'EXPIRED' ? 'expired-alert' : ''}">
+                <div>
+                    <strong>${escapeHTML(food.name)}</strong>
+                    <small>${message}</small>
+                </div>
+                <span class="status status-${status}">
+                    ${status === "EXPIRING" ? "EXPIRING SOON" : status}
+                </span>
+            </div>
+        `;
+    }).join("");
+}
+
+function renderFoods() {
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const filter = document.getElementById("filterStatus").value;
+
+    const filtered = foods.filter(food => {
+        const matchesSearch = food.name.toLowerCase().includes(search);
+        const status = getStatus(food.expiryDate);
+        const matchesFilter = filter === "ALL" || status === filter;
+
+        return matchesSearch && matchesFilter;
+    });
+
+    const table = document.getElementById("foodTable");
+
+    if (filtered.length === 0) {
+        table.innerHTML =
+            '<tr><td colspan="5" class="empty">No ingredients found. Add something to your pantry! 🌷</td></tr>';
+        return;
+    }
+
+    table.innerHTML = filtered.map(food => {
+        const status = getStatus(food.expiryDate);
+
+        return `
+            <tr>
+                <td>
+                    <div class="food-info">
+                        <img src="${getFoodImage(food.name)}"
+                             alt="${escapeHTML(food.name)}"
+                             onerror="this.style.display='none'">
+                        <span>${escapeHTML(food.name)}</span>
+                    </div>
+                </td>
+
+                <td>${escapeHTML(food.quantity)}</td>
+                <td>${escapeHTML(food.expiryDate)}</td>
+
+                <td>
+                    <span class="status status-${status}">
+                        ${status === "EXPIRING" ? "EXPIRING SOON" : status}
+                    </span>
+                </td>
+
+                <td>
+                    <button class="delete-btn"
+                        onclick="deleteFood(${Number(food.id)})">
+                        Remove
+                    </button>
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
+document.getElementById("foodForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const food = {
+        name: document.getElementById("foodName").value.trim(),
+        quantity: Number(document.getElementById("quantity").value),
+        expiryDate: document.getElementById("expiryDate").value
+    };
+
+    if (!food.name || food.quantity < 1 || !food.expiryDate) {
+        alert("Please enter valid food details.");
+        return;
+    }
+
+    try {
+        const response = await fetch(API + "/add", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(food)
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not add food");
+        }
+
+        this.reset();
+        await loadFoods();
+
+        alert("Added to your pantry! 🌷");
+
+    } catch (error) {
+        alert("Unable to add food. Please check your server.");
+        console.error(error);
+    }
+});
+
+async function deleteFood(id) {
+    if (!confirm("Remove this item from your pantry?")) {
+        return;
+    }
+
+    try {
+        const response = await fetch(API + "/delete/" + id, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not delete food");
+        }
+
+        await loadFoods();
+
+    } catch (error) {
+        alert("Unable to remove food item.");
+        console.error(error);
+    }
+}
+
+document.getElementById("searchInput").addEventListener("input", renderFoods);
+document.getElementById("filterStatus").addEventListener("change", renderFoods);
+
+loadFoods();
+</script>
+
+</body>
+</html>
